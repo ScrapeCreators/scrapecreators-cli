@@ -10056,6 +10056,40 @@ export const apis = [
     description: "Scrape Reddit posts and comments",
     endpoints: [
       {
+        name: "Profile",
+        method: "GET",
+        description: "Get public profile details and karma from a Reddit user URL.",
+        fullDescription:
+          "Get a Reddit user's account ID, profile details, creation time (Unix seconds), and karma. This endpoint does not return posts or comments. Unavailable profile details or counts are null. A successful lookup costs 1 credit; failed lookups are not charged.",
+        path: "/v1/reddit/profile",
+        credits: 1,
+        params: [
+          {
+            name: "url",
+            type: "string",
+            required: true,
+            description: "A Reddit user profile URL. Both /user/ and /u/ links are accepted.",
+            placeholder: "https://www.reddit.com/user/reddit/",
+          },
+        ],
+        sampleResponse: {
+          success: true,
+          credits_remaining: 100,
+          credits_charged: 1,
+          id: "1qwk",
+          username: "reddit",
+          url: "https://www.reddit.com/user/reddit/",
+          display_name: null,
+          bio: null,
+          avatar_url: "https://example.com/reddit-avatar.png",
+          banner_url: null,
+          created_utc: 1134104400,
+          post_karma: 3141592,
+          comment_karma: 3141592,
+          total_karma: 6283184,
+        },
+      },
+      {
         name: "Subreddit Details",
         method: "GET",
         description:
