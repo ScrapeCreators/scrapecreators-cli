@@ -33865,6 +33865,30 @@ export const apis = [
     description: "Get Kick livestream and clip data",
     endpoints: [
       {
+        name: "Channel Follower Count",
+        method: "GET",
+        description: "Get the exact follower count of a public Kick channel",
+        fullDescription:
+          "Returns Kick's exact integer `followers_count`, not a rounded display value or a subscriber count. Costs 1 credit when the count is returned. Invalid URLs (400), missing public channels (404), and unavailable exact counts (502) are not charged.",
+        path: "/v1/kick/channel/follower-count",
+        credits: 1,
+        params: [
+          {
+            name: "url",
+            type: "string",
+            required: true,
+            description: "Public Kick channel URL",
+            placeholder: "https://kick.com/xqc",
+          },
+        ],
+        sampleResponse: {
+          success: true,
+          credits_remaining: 99,
+          credits_charged: 1,
+          followers_count: 1909020,
+        },
+      },
+      {
         name: "Livestream",
         method: "GET",
         description: "Check whether a Kick channel is live and get the current stream details. Offline channels return is_live: false and livestream: null.",
