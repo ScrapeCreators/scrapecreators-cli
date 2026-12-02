@@ -16133,7 +16133,7 @@ export const tiktokBaseApis = {
       name: "Get Song Details",
       method: "GET",
       description: "Get details for a TikTok sound or song.",
-      fullDescription: "Fetches detailed metadata for a specific TikTok sound or song by its clipId. Returns `music_info` with `title`, `author`, `album`, `duration`, `user_count` (number of videos using this sound), `play_url`, cover art, and artist details. Use the `clipId` from a sound URL or from the popular songs endpoint." + " " + "Scraping details from the song detail",
+      fullDescription: "Fetches detailed metadata for a specific TikTok sound or song by its clipId. Returns `music_info` with `title`, `author`, `album`, `duration`, `user_count`, `play_url`, cover art, and artist details. Use the `clipId` from a sound URL or from the popular songs endpoint. `music_info.user_count` is TikTok's count of videos using that exact sound, not a count of unique users. The app's \"Posts\" count can group videos under the linked \"Contains\" song. This endpoint doesn't return that grouped total.",
       path: "/v1/tiktok/song",
       youtubeId: "YMOQjj9seaY",
       params: [
@@ -16149,7 +16149,7 @@ export const tiktokBaseApis = {
       responseFields: [
         {
           "path": "music_info.user_count",
-          "description": "The number of videos using this song"
+          "description": "TikTok's count of videos using this exact sound (clipId), not a count of unique users. The app's \"Posts\" count can group videos under the linked \"Contains\" song. This endpoint doesn't return that grouped total."
         }
       ],
       sampleResponse: {
