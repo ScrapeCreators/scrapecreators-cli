@@ -18980,6 +18980,8 @@ export const apis = [
           "name": "hiroki",
           "image_url": "https://i.scdn.co/image/ab6775700000ee850dd39e48be9b48b9295c642c",
           "verified": false,
+          "follower_count": 65,
+          "following_count": 279,
           "public_playlists": [
             {
               "id": "579xtRZeleNlKYHnkLwmAH",
@@ -19017,8 +19019,6 @@ export const apis = [
               "url": "https://open.spotify.com/playlist/0SXI3VbfjwMHtvwjWMZg5t"
             }
           ],
-          "follower_count": 65,
-          "following_count": 279,
           "recently_played_artists": [
             {
               "id": "5oLb41tSEDtY357HGJCIK9",
