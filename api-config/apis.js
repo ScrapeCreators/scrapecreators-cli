@@ -18956,6 +18956,71 @@ export const apis = [
     description: "Scrape Spotify artists, songs, albums, playlists, and podcasts",
     endpoints: [
       {
+        name: "Profile",
+        method: "GET",
+        description: "Get a public Spotify user profile, its follower count, and a preview of its public playlists.",
+        fullDescription: "Get a public Spotify user profile by URL. The follower count is null if Spotify marks it hidden. Public playlists are a preview, not a complete or paginated list.",
+        path: "/v1/spotify/profile",
+        params: [
+          {
+            name: "url",
+            type: "string",
+            required: true,
+            description: "Public Spotify user profile URL.",
+            placeholder: "https://open.spotify.com/user/2qsnc26tgpkttp2yu4p2lybii",
+          },
+        ],
+        sampleResponse: {
+          "success": true,
+          "credits_remaining": 100,
+          "credits_charged": 1,
+          "id": "2qsnc26tgpkttp2yu4p2lybii",
+          "uri": "spotify:user:2qsnc26tgpkttp2yu4p2lybii",
+          "url": "https://open.spotify.com/user/2qsnc26tgpkttp2yu4p2lybii",
+          "name": "hiroki",
+          "image_url": "https://i.scdn.co/image/ab6775700000ee850dd39e48be9b48b9295c642c",
+          "verified": false,
+          "public_playlists": [
+            {
+              "id": "579xtRZeleNlKYHnkLwmAH",
+              "name": "garmin",
+              "url": "https://open.spotify.com/playlist/579xtRZeleNlKYHnkLwmAH"
+            },
+            {
+              "id": "3e45GYOAJTkIGZlcTtoMaF",
+              "name": "edm",
+              "url": "https://open.spotify.com/playlist/3e45GYOAJTkIGZlcTtoMaF"
+            },
+            {
+              "id": "4gOaqYE3dPTkbinBY1MkUK",
+              "name": "Ado 🙏",
+              "url": "https://open.spotify.com/playlist/4gOaqYE3dPTkbinBY1MkUK"
+            },
+            {
+              "id": "42sanAux3rZpeSKwo7Z98f",
+              "name": "tokyo baby",
+              "url": "https://open.spotify.com/playlist/42sanAux3rZpeSKwo7Z98f"
+            },
+            {
+              "id": "1fwpxtWrbckjWeclz9xHqy",
+              "name": "SEN sinatraa",
+              "url": "https://open.spotify.com/playlist/1fwpxtWrbckjWeclz9xHqy"
+            },
+            {
+              "id": "3uvoMBglamV9sEOJFhmbvM",
+              "name": "3 a.m. ",
+              "url": "https://open.spotify.com/playlist/3uvoMBglamV9sEOJFhmbvM"
+            },
+            {
+              "id": "0SXI3VbfjwMHtvwjWMZg5t",
+              "name": "temporary",
+              "url": "https://open.spotify.com/playlist/0SXI3VbfjwMHtvwjWMZg5t"
+            }
+          ],
+          "follower_count": 65
+        },
+      },
+      {
         name: "Artist",
         method: "GET",
         description: "Get Spotify artist",
