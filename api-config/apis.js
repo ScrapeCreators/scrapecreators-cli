@@ -33716,8 +33716,34 @@ export const apis = [
   {
     id: "kick",
     name: "Kick",
-    description: "Scrape Kick clips",
+    description: "Get Kick livestream and clip data",
     endpoints: [
+      {
+        name: "Livestream",
+        method: "GET",
+        description: "Check whether a Kick channel is live and get the current stream details. Offline channels return is_live: false and livestream: null.",
+        fullDescription:
+          "Checks whether a public Kick channel is live. When live, `is_live` is `true` and `livestream` contains the stream ID, title (`session_title`), viewer count (`viewers`), category, thumbnail, and a temporary `playback_url` when available. When offline, the request still returns HTTP 200 with `is_live: false` and `livestream: null`. A successful lookup costs 1 credit whether the channel is live or offline. Invalid URLs return 400, channels that do not exist return 404, and upstream failures return 500. These errors cost 0 credits.",
+        path: "/v1/kick/livestream",
+        credits: 1,
+        params: [
+          {
+            name: "url",
+            type: "string",
+            required: true,
+            description: "Public Kick channel URL, not a clip or replay URL.",
+            placeholder: "https://kick.com/asmongold",
+          },
+        ],
+        sampleResponse: {
+          success: true,
+          credits_remaining: 100,
+          credits_charged: 1,
+          channel: "asmongold",
+          is_live: false,
+          livestream: null,
+        },
+      },
       {
         name: "Clip Transcript",
         method: "GET",
