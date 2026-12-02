@@ -18958,8 +18958,8 @@ export const apis = [
       {
         name: "Profile",
         method: "GET",
-        description: "Get a public Spotify user profile, its follower count, and a preview of its public playlists.",
-        fullDescription: "Get a public Spotify user profile by URL. The follower count is null if Spotify marks it hidden. Public playlists are a preview, not a complete or paginated list.",
+        description: "Get a public Spotify user profile, its follower and following counts, public playlists, and recently played artists.",
+        fullDescription: "Get a public Spotify user profile by URL. If Spotify hides follow counts, both are null. The following count is also null if unavailable. Public playlists are a preview, not a complete or paginated list. The profile includes up to 10 publicly visible recently played artists, or null if unavailable. This is not track history.",
         path: "/v1/spotify/profile",
         params: [
           {
@@ -19017,7 +19017,60 @@ export const apis = [
               "url": "https://open.spotify.com/playlist/0SXI3VbfjwMHtvwjWMZg5t"
             }
           ],
-          "follower_count": 65
+          "follower_count": 65,
+          "following_count": 279,
+          "recently_played_artists": [
+            {
+              "id": "5oLb41tSEDtY357HGJCIK9",
+              "name": "FAKY",
+              "url": "https://open.spotify.com/artist/5oLb41tSEDtY357HGJCIK9"
+            },
+            {
+              "id": "0SwK6bwzmGkViNoxSbJ5Mk",
+              "name": "LAUNDRY DAY",
+              "url": "https://open.spotify.com/artist/0SwK6bwzmGkViNoxSbJ5Mk"
+            },
+            {
+              "id": "0X2BH1fck6amBIoJhDVmmJ",
+              "name": "Ellie Goulding",
+              "url": "https://open.spotify.com/artist/0X2BH1fck6amBIoJhDVmmJ"
+            },
+            {
+              "id": "6MDME20pz9RveH9rEXvrOM",
+              "name": "Clean Bandit",
+              "url": "https://open.spotify.com/artist/6MDME20pz9RveH9rEXvrOM"
+            },
+            {
+              "id": "3nFkdlSjzX9mRTtwJOzDYB",
+              "name": "JAŸ-Z",
+              "url": "https://open.spotify.com/artist/3nFkdlSjzX9mRTtwJOzDYB"
+            },
+            {
+              "id": "3HXLY1sNXIxHfulrjPiRf5",
+              "name": "joan",
+              "url": "https://open.spotify.com/artist/3HXLY1sNXIxHfulrjPiRf5"
+            },
+            {
+              "id": "63MQldklfxkjYDoUE4Tppz",
+              "name": "M83",
+              "url": "https://open.spotify.com/artist/63MQldklfxkjYDoUE4Tppz"
+            },
+            {
+              "id": "42Gj65Q4XQ9hMhLQE5hi7r",
+              "name": "Mykyl",
+              "url": "https://open.spotify.com/artist/42Gj65Q4XQ9hMhLQE5hi7r"
+            },
+            {
+              "id": "35WVTyRnKAoaGExqgktVyb",
+              "name": "Hotel Ugly",
+              "url": "https://open.spotify.com/artist/35WVTyRnKAoaGExqgktVyb"
+            },
+            {
+              "id": "3risOBDAx6GGVaCcBuhswz",
+              "name": "Jasmine Sokko",
+              "url": "https://open.spotify.com/artist/3risOBDAx6GGVaCcBuhswz"
+            }
+          ]
         },
       },
       {
