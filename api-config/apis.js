@@ -7682,9 +7682,9 @@ export const apis = [
       {
         name: "Ad Library Search",
         method: "GET",
-        description: "Search TikTok's public Ads Library by query or advertiser, with date, country, sort, format, status, age, reach, and gender filters.",
+        description: "Search TikTok's public Ads Library by query or advertiser. Use keyword_only=true for ad keyword matches, or narrow results with date, country, format, status, age, reach, and gender filters.",
         fullDescription:
-          "Searches TikTok's public Ads Library using either query for a general search or advertiser_name for advertiser-specific results. Advertiser-name searches resolve the name through TikTok's advertiser typeahead first, then search the selected advertiser entity and return adv_biz_ids on each ad. You can pass adv_biz_ids with advertiser_name to pin the exact advertiser shown in TikTok's See all ads link. TikTok requires the name with the ID and ignores an ID-only search, so provide exactly one of query or advertiser_name. If TikTok has no matching advertiser entity, the API falls back to TikTok's name search. Omitting sort, ad_type, ad_status, ages, ad_reach, or gender sends the values TikTok's page sends for a new search: create_time,desc, every format, active ads, every age, every audience size, and every gender. TikTok rejects a search that leaves the field out entirely. Set a filter only to narrow the search. Optional start_time and end_time filter ads whose last shown date is within the inclusive interval and must be supplied together; omitting both keeps the rolling 30 days ending at the time of each request. Optional region defaults to all supported countries and filters by the ad's targeting/delivery country, not the advertiser's registration country. Pass several countries separated by commas. Narrower filters can reduce how deep you need to paginate, but TikTok controls result availability and continuation, so the API cannot guarantee exhaustive or duplicate-free results. Repeat the same search inputs and filters with every returned cursor; a cursor does not replace query or advertiser_name, adv_biz_ids when used, or explicit start_time, end_time, region, sort, ad_type, ad_status, ages, ad_reach, and gender values.",
+          "Searches TikTok's public Ads Library using either query for a general search or advertiser_name for advertiser-specific results. Advertiser-name searches resolve the name through TikTok's advertiser typeahead first, then search the selected advertiser entity and return adv_biz_ids on each ad. You can pass adv_biz_ids with advertiser_name to pin the exact advertiser shown in TikTok's See all ads link. TikTok requires the name with the ID and ignores an ID-only search, so provide exactly one of query or advertiser_name. If TikTok has no matching advertiser entity, the API falls back to TikTok's name search. Set keyword_only=true with query to match ad keywords instead of advertiser names; this can return a different set of ads. For newest last-shown ads first, also set sort=last_shown_date,desc. General search can return ads out of the requested order. Omitting sort, ad_type, ad_status, ages, ad_reach, or gender sends the values TikTok's page sends for a new search: create_time,desc, every format, active ads, every age, every audience size, and every gender. TikTok rejects a search that leaves the field out entirely. Set a filter only to narrow the search. Optional start_time and end_time filter ads whose last shown date is within the inclusive interval and must be supplied together; omitting both keeps the rolling 30 days ending at the time of each request. Optional region defaults to all supported countries and filters by the ad's targeting/delivery country, not the advertiser's registration country. Pass several countries separated by commas. Narrower filters can reduce how deep you need to paginate, but TikTok controls result availability and continuation, so the API cannot guarantee exhaustive or duplicate-free results. Repeat the same search inputs and filters with every returned cursor; a cursor does not replace query or advertiser_name, adv_biz_ids when used, or explicit start_time, end_time, region, sort, keyword_only, ad_type, ad_status, ages, ad_reach, and gender values.",
         path: "/v1/tiktok/ad-library/search",
         params: [
           {
@@ -7745,6 +7745,13 @@ export const apis = [
             options: ["last_shown_date,desc", "last_shown_date,asc", "create_time,desc", "create_time,asc", "impression,desc", "impression,asc"],
           },
           {
+            name: "keyword_only",
+            type: "boolean",
+            required: false,
+            default: false,
+            description: "Set true with query to match ad keywords rather than advertiser names. For newest last-shown ads first, also set sort=last_shown_date,desc.",
+          },
+          {
             name: "ad_type",
             type: "select",
             required: false,
@@ -7792,7 +7799,7 @@ export const apis = [
             type: "string",
             required: false,
             description: "Opaque cursor from the previous response. Repeat the same search inputs and filters on every page.",
-            fullDescription: "Opaque cursor returned from the previous response. Repeat the same query or advertiser_name, adv_biz_ids when used, and any explicit start_time, end_time, region, sort, ad_type, ad_status, ages, ad_reach, and gender filters with every returned cursor. Pass the cursor unchanged; it does not replace the search inputs or filters.",
+            fullDescription: "Opaque cursor returned from the previous response. Repeat the same query or advertiser_name, adv_biz_ids when used, and any explicit start_time, end_time, region, sort, keyword_only, ad_type, ad_status, ages, ad_reach, and gender filters with every returned cursor. Pass the cursor unchanged; it does not replace the search inputs or filters.",
             placeholder: "cursor from previous response",
           },
         ],

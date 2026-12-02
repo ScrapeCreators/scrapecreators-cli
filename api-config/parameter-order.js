@@ -33,7 +33,7 @@ export const FILTER_PARAMS = new Set([
   "type", "duration", "order", "direction", "since", "until", "year",
   "spoken_language_code", "category_id", "lat", "lng", "radius_km", "min_price",
   "max_price", "delivery_method", "condition", "date_listed", "availability",
-  "time", "search_type", "ad_type", "ad_status", "ages", "ad_reach", "gender", "country", "status", "start_date", "end_date",
+  "time", "search_type", "ad_type", "ad_status", "ages", "ad_reach", "gender", "keyword_only", "country", "status", "start_date", "end_date",
   "topic", "platform", "format", "countries", "startDate", "endDate", "timeframe",
   "filter", "filter_by", "count", "endpoint", "statusCode", "start_time", "end_time",
 ]);
