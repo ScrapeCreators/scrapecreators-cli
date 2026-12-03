@@ -14742,11 +14742,10 @@ export const tiktokBaseApis = {
         },
         {
           name: "cursor",
-          type: "number",
+          type: "string",
           required: false,
           description:
-            "Cursor to get more videos. Get 'cursor' from previous response.",
-          placeholder: 10,
+            "Pass the cursor from the previous response unchanged with the same query, region, and filters. It can be a string or a legacy number. Omit it on the first page and stop when it is null.",
         },
         {
           name: "trim",
