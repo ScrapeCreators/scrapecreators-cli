@@ -35,7 +35,7 @@ export const FILTER_PARAMS = new Set([
   "max_price", "delivery_method", "condition", "date_listed", "availability",
   "time", "search_type", "ad_type", "ad_status", "ages", "ad_reach", "gender", "keyword_only", "country", "status", "start_date", "end_date",
   "topic", "platform", "format", "countries", "startDate", "endDate", "timeframe",
-  "filter", "filter_by", "count", "endpoint", "statusCode", "start_time", "end_time",
+  "filter", "filter_by", "feed", "count", "endpoint", "statusCode", "start_time", "end_time",
 ]);
 
 export function parameterGroup(endpoint, param) {

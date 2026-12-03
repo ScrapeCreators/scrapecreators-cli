@@ -15174,6 +15174,86 @@ export const apis = [
         },
       },
       {
+        "name": "User Pins",
+        "method": "GET",
+        "description": "Get public Pins from a Pinterest profile, or just the Pins from its Created tab.",
+        "fullDescription": "profile (default): Public Pins from the profile, which can include both created and saved Pins. created: Only Pins from the profile's Created tab. There is no Saved-only option. Pass the returned cursor with the same handle and feed to continue; a null cursor means there are no more pages. Each successful page costs one credit, including an empty page.",
+        "path": "/v1/pinterest/user/pins",
+        "paginationField": "cursor",
+        "params": [
+          {
+            "name": "handle",
+            "type": "string",
+            "required": true,
+            "description": "Pinterest username, not a profile URL.",
+            "placeholder": "etsy"
+          },
+          {
+            "name": "feed",
+            "type": "select",
+            "required": false,
+            "description": "profile (default): Public Pins from the profile, which can include both created and saved Pins. created: Only Pins from the profile's Created tab.",
+            "placeholder": "profile",
+            "options": [
+              "profile",
+              "created"
+            ]
+          },
+          {
+            "name": "cursor",
+            "type": "string",
+            "required": false,
+            "description": "Pass the cursor from the previous page with the same handle and feed."
+          }
+        ],
+        "sampleResponse": {
+          "success": true,
+          "credits_remaining": 100,
+          "credits_charged": 1,
+          "pins": [
+            {
+              "id": "155303888286261490",
+              "url": "https://www.pinterest.com/pin/155303888286261490/",
+              "title": "Celestial Ceramic Earrings",
+              "description": "Bring a celestial energy to your jewelry collection with handmade clay earrings that are hand-painted and finished with a gold luster that is meant to grab the light. They'll add something special to an everyday outfit, or give your festive fits some extra attitude.",
+              "grid_title": "Celestial Ceramic Earrings",
+              "grid_description": "Bring a celestial energy to your jewelry collection with handmade clay earrings that are hand-painted and finished with a gold luster that is meant to grab the light. They'll add something special to an everyday outfit, or give your festive fits some extra attitude.",
+              "created_at": "Thu, 03 Dec 2026 17:08:47 +0000",
+              "link": "https://etsy.me/4j9AqpJ",
+              "images": {
+                "orig": {
+                  "width": 1080,
+                  "height": 1350,
+                  "url": "https://i.pinimg.com/originals/8e/6d/ee/8e6deec8ec242d1a87485568dad78f0f.png"
+                }
+              },
+              "videos": null,
+              "pinner": {
+                "id": "155304024558534660",
+                "username": "etsy"
+              },
+              "native_creator": {
+                "id": "155304024558534660",
+                "username": "etsy"
+              },
+              "board": {
+                "id": "155303955839108608",
+                "name": "Etsy Jewelry",
+                "url": "/etsy/etsy-jewelry/"
+              },
+              "is_repin": false,
+              "repin_count": null,
+              "aggregated_pin_data": {
+                "aggregated_stats": {
+                  "saves": 1
+                }
+              }
+            }
+          ],
+          "cursor": "<opaque cursor>"
+        }
+      },
+      {
         name: "User Boards",
         method: "GET",
         description: "Get a user's boards",
