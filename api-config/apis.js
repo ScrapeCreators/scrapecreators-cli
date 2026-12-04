@@ -15177,7 +15177,7 @@ export const apis = [
         "name": "User Pins",
         "method": "GET",
         "description": "Get public Pins from a Pinterest profile, or just the Pins from its Created tab.",
-        "fullDescription": "profile (default): Public Pins from the profile, which can include both created and saved Pins. created: Only Pins from the profile's Created tab. There is no Saved-only option. Pass the returned cursor with the same handle and feed to continue; a null cursor means there are no more pages. Each successful page costs one credit, including an empty page.",
+        "fullDescription": "profile (default): Public Pins from the profile, which can include both created and saved Pins. created: Only Pins from the profile's Created tab. There is no Saved-only option. Pins include repin_count and reaction_counts; either field is null when its value is unavailable. Pass the returned cursor with the same handle and feed to continue; a null cursor means there are no more pages. Each successful page costs one credit, including an empty page.",
         "path": "/v1/pinterest/user/pins",
         "paginationField": "cursor",
         "params": [
@@ -15243,6 +15243,10 @@ export const apis = [
               },
               "is_repin": false,
               "repin_count": null,
+              "reaction_counts": {
+                "1": 3,
+                "11": 1
+              },
               "aggregated_pin_data": {
                 "aggregated_stats": {
                   "saves": 1
@@ -15519,7 +15523,7 @@ export const apis = [
         method: "GET",
         description: "Get pins from a Pinterest board. With trim=true, native save counts and keyword labels are retained when available.",
         fullDescription:
-          "Fetches a paginated list of pins from a Pinterest board by URL, returning each pin's id, description, title, images, board info, pin_join annotations, and aggregated_pin_data. Supports pagination via cursor and a trim option for lighter responses. With trim=true, retains pins[].aggregated_pin_data.aggregated_stats.saves and pins[].pin_join.visual_annotation when Pinterest supplies them; these native save counts and keyword labels are not guaranteed for every pin. Only these nested leaves are retained, not the full aggregated_pin_data or pin_join objects.",
+          "Fetches a paginated list of pins from a Pinterest board by URL, returning each pin's id, description, title, images, board info, pin_join annotations, and aggregated_pin_data. Board Pins include created_at when available, including with trim=true. Supports pagination via cursor and a trim option for lighter responses. With trim=true, retains pins[].aggregated_pin_data.aggregated_stats.saves and pins[].pin_join.visual_annotation when Pinterest supplies them; these native save counts and keyword labels are not guaranteed for every pin. Only these nested leaves are retained, not the full aggregated_pin_data or pin_join objects.",
         path: "/v1/pinterest/board",
         paginationField: "cursor",
         params: [
