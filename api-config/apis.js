@@ -10198,9 +10198,9 @@ export const apis = [
         name: "Subreddit Details",
         method: "GET",
         description:
-          "Get details about a subreddit. Pass a subreddit name or URL to the subreddit. Subscriber counts are not available; weekly activity counts are different metrics.",
+          "Get subreddit details and total subscribers when available.",
         fullDescription:
-          "Retrieves metadata about a subreddit by name or URL. The subreddit name must be case-sensitive. Returns display_name, description, weekly_active_users, weekly_contributions, rules, icon_img, header_img, advertiser_category, submit_text, and created_at. Subscriber counts are not available. weekly_active_users and weekly_contributions measure weekly activity, not total subscribers.",
+          "Retrieves subreddit metadata by name or URL. The subreddit name must be case-sensitive. `subscribers` is the total subscriber count, or null when unavailable. `weekly_active_users` and `weekly_contributions` measure weekly activity, not total subscribers.",
         path: "/v1/reddit/subreddit/details",
         params: [
           {
@@ -10225,6 +10225,7 @@ export const apis = [
           credits_remaining: 33950256,
           subreddit_id: "t5_a7wuv",
           display_name: "AbsoluteUnits",
+          subscribers: null,
           weekly_active_users: 1428398,
           weekly_contributions: 8923,
           rules:
@@ -10243,9 +10244,9 @@ export const apis = [
         name: "Subreddit Posts",
         method: "GET",
         description:
-          "Get recent posts from a subreddit with engagement metrics",
+          "Get subreddit posts with engagement metrics and media when available.",
         fullDescription:
-          "Fetches posts from a subreddit with sorting and filtering options. Each post includes title, author, link_flair_text when Reddit exposes it, selftext, score, ups, upvote_ratio, num_comments, created_utc, url, permalink, subreddit_subscribers, and is_video. Supports sort (best, hot, new, top, rising), timeframe filtering, pagination via the after token, and a trim parameter for lighter responses.",
+          "Fetches posts from a subreddit with sorting and filtering options. Each post includes title, author, link_flair_text when Reddit exposes it, selftext, score, ups, upvote_ratio, num_comments, created_utc, url, permalink, subreddit_subscribers, and is_video. Supports sort (best, hot, new, top, rising), timeframe filtering, pagination via the after token, and a trim parameter for lighter responses. Full results may include `url_overridden_by_dest`, `preview`, `is_gallery`, `gallery_data`, and `media_metadata`. `subreddit_subscribers` is null when unavailable.",
         path: "/v1/reddit/subreddit",
         paginationField: "after",
         sampleResponse: {
@@ -10543,7 +10544,7 @@ export const apis = [
         method: "GET",
         description: "Get information from a Reddit post without comments",
         fullDescription:
-          "Retrieves public Reddit post details by URL without fetching or returning comments. Returns the text post body in selftext when present, plus the title, author, subreddit, score, upvote ratio, comment count, timestamps, permalink, and post flags. Accepts canonical Reddit post URLs and Reddit mobile share URLs.",
+          "Retrieves public Reddit post details by URL without fetching or returning comments. Returns the text post body in selftext when present, plus the title, author, subreddit, score, upvote ratio, comment count, timestamps, permalink, and post flags. Accepts canonical Reddit post URLs and Reddit mobile share URLs. `subreddit_subscribers` is the total subscriber count for the post’s subreddit, or null when unavailable.",
         path: "/v1/reddit/post",
         params: [
           {
@@ -11881,9 +11882,9 @@ export const apis = [
       {
         name: "Search",
         method: "GET",
-        description: "Search Reddit for posts or comments. Search does not return upvote ratios or subscriber counts. Use /v1/reddit/post for a post's upvote_ratio.",
+        description: "Search Reddit for posts or comments. Post results can include media, destination links, and subreddit subscriber counts.",
         fullDescription:
-          "Searches across all of Reddit for posts or comments matching a query. Set filter to posts (the default) or comments. Post results include title, author, selftext, subreddit, score, ups, num_comments, created_utc, url, permalink, and is_video. Comment results include the matching body, author, votes, timestamps, comment URL, parent relationship, and post/subreddit context. Comment searches support relevance, new, and top sorting. Timeframe filtering applies to post searches. Pagination uses the after token, and trim returns a lighter response. upvote_ratio and subreddit_subscribers are currently null in post search results. To get upvote_ratio, pass the post URL to /v1/reddit/post; the ratio is returned at the top level.",
+          "Searches across all of Reddit for posts or comments matching a query. Set filter to posts (the default) or comments. Post results include title, author, selftext, subreddit, score, ups, num_comments, created_utc, url, permalink, and is_video. Comment results include the matching body, author, votes, timestamps, comment URL, parent relationship, and post/subreddit context. Comment searches support relevance, new, and top sorting. Timeframe filtering applies to post searches. Pagination uses the after token, and trim returns a lighter response. upvote_ratio is null in post search results. To get upvote_ratio, pass the post URL to /v1/reddit/post; the ratio is returned at the top level. Post results keep the Reddit permalink in `url`. Full post results may include `url_overridden_by_dest`, `preview`, `is_gallery`, `gallery_data`, and `media_metadata`. `subreddit_subscribers` is null when unavailable.",
         path: "/v1/reddit/search",
         paginationField: "after",
         params: [
