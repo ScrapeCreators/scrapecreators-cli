@@ -3473,52 +3473,6 @@ export const apis = [
     description: "Get public Facebook profiles and posts",
     endpoints: [
       {
-        name: "Facebook Answers",
-        method: "GET",
-        description: "Get the AI summary, sections, and citations from a public Facebook Answers page.",
-        fullDescription: "Pass a public Facebook Answers topic URL to get the title, Meta AI summary, topic sections, cited post or comment excerpts and links, and related topics. The endpoint does not fetch full posts or comments. A successful request costs one credit; missing pages are not charged. The response example is shortened.",
-        path: "/v1/facebook/answers",
-        credits: 1,
-        params: [
-          {
-            name: "url",
-            type: "string",
-            required: true,
-            description: "The Facebook Answers topic page URL.",
-            placeholder: "https://www.facebook.com/fb-answers/peugeot-u1108-error-code/",
-          },
-        ],
-        sampleResponse: {
-          "success": true,
-          "credits_remaining": 100,
-          "credits_charged": 1,
-          "url": "https://www.facebook.com/fb-answers/peugeot-u1108-error-code/",
-          "title": "Peugeot U1108 Error Code - Causes and Fixes",
-          "summary": "U1108 on a Peugeot usually points to a…",
-          "sections": [
-            {
-              "title": "What U1108 Means on a Peugeot",
-              "summary": "U1108 is a communication code that…",
-              "citations": [
-                {
-                  "url": "https://www.facebook.com/groups/977150596440975/posts/1521708421985187/?ref=fb_answers",
-                  "text": "Hi I’m getting fault code U1108p…",
-                  "type": "GROUP_POST",
-                  "author_name": "Andrew Wadkin",
-                  "group_name": "Citroen Berlingo & Peugeot Partner SG Owners Club"
-                }
-              ]
-            }
-          ],
-          "related_topics": [
-            {
-              "title": "Peugeot car maintenance tips",
-              "url": "https://www.facebook.com/fb-answers/peugeot-car-maintenance-tips/"
-            }
-          ]
-        },
-      },
-      {
         name: "Profile",
         method: "GET",
         description: "Get public Facebook profile information",
@@ -5637,6 +5591,52 @@ export const apis = [
             },
           ],
           cursor: "AQHRBjJCelNvdGRjH8s2j-....",
+        },
+      },
+      {
+        name: "Facebook Answers",
+        method: "GET",
+        description: "Get the AI summary, sections, and citations from a public Facebook Answers page.",
+        fullDescription: "Pass a public Facebook Answers topic URL to get the title, Meta AI summary, topic sections, cited post or comment excerpts and links, and related topics. The endpoint does not fetch full posts or comments. A successful request costs one credit; missing pages are not charged. The response example is shortened.",
+        path: "/v1/facebook/answers",
+        credits: 1,
+        params: [
+          {
+            name: "url",
+            type: "string",
+            required: true,
+            description: "The Facebook Answers topic page URL.",
+            placeholder: "https://www.facebook.com/fb-answers/peugeot-u1108-error-code/",
+          },
+        ],
+        sampleResponse: {
+          "success": true,
+          "credits_remaining": 100,
+          "credits_charged": 1,
+          "url": "https://www.facebook.com/fb-answers/peugeot-u1108-error-code/",
+          "title": "Peugeot U1108 Error Code - Causes and Fixes",
+          "summary": "U1108 on a Peugeot usually points to a…",
+          "sections": [
+            {
+              "title": "What U1108 Means on a Peugeot",
+              "summary": "U1108 is a communication code that…",
+              "citations": [
+                {
+                  "url": "https://www.facebook.com/groups/977150596440975/posts/1521708421985187/?ref=fb_answers",
+                  "text": "Hi I’m getting fault code U1108p…",
+                  "type": "GROUP_POST",
+                  "author_name": "Andrew Wadkin",
+                  "group_name": "Citroen Berlingo & Peugeot Partner SG Owners Club"
+                }
+              ]
+            }
+          ],
+          "related_topics": [
+            {
+              "title": "Peugeot car maintenance tips",
+              "url": "https://www.facebook.com/fb-answers/peugeot-car-maintenance-tips/"
+            }
+          ]
         },
       },
     ],
