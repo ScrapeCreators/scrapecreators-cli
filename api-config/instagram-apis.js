@@ -1455,9 +1455,9 @@ export const instagramBaseApis = {
     {
       name: "User Tagged Posts",
       method: "GET",
-      description: "Get public posts that tag an Instagram user.",
+      description: "Find public posts that tag an Instagram user in the media. Results are partial and may differ from Instagram’s Tagged tab.",
       fullDescription:
-        "Returns up to 10 public posts per page from an Instagram user's Tagged tab. Each item is a flat post object with its shortcode, caption, media type, engagement counts, media URLs, and owner details. Keep passing the returned cursor to fetch additional pages until has_more is false.",
+        "Finds up to 10 verified, search-indexed public posts per page where the user is tagged in the media. Caption mentions alone do not count. Image URLs are returned when available, but individual image sizes may be null. Results may be missing, older, or ordered differently than in Instagram's Tagged tab. Keep passing the returned cursor while has_more is true, even if a page is empty. Using an older Instagram cursor starts the indexed results from the beginning and may repeat posts you already saw.",
       path: "/v1/instagram/user/tagged-posts",
       paginationField: "cursor",
       params: [
