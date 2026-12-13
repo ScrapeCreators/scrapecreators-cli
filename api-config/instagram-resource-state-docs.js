@@ -68,7 +68,7 @@ export const instagramProfileStateExamples = {
 
 export const instagramPostsStateExamples = {
   ageRestricted: {
-    ...uncharged, error: "forbidden", errorStatus: 403,
+    ...uncharged, age_restricted: true, error: "forbidden", errorStatus: 403,
     message: "Profile is age restricted",
   },
   restricted: {
@@ -88,7 +88,7 @@ export const instagramProfileStateEntries = [
 ];
 
 export const instagramPostsStateEntries = [
-  { name: "Confirmed age gate", httpStatus: 403, description: "Applies to v1 and v2 user-post handle resolution. Unlike the profile endpoint, this body has no age_restricted, handle, or userId. Zero credits.", response: instagramPostsStateExamples.ageRestricted },
+  { name: "Confirmed age gate", httpStatus: 403, description: "Applies to v1 and v2 user-post handle resolution. Branch on errorStatus === 403 && age_restricted === true. Unlike the profile endpoint, this body has no handle or userId. Zero credits.", response: instagramPostsStateExamples.ageRestricted },
   { name: "Explicit restricted-profile error", httpStatus: 404, description: "The exact message is Profile is private, not Profile is restricted. No reliable age/region reason field is exposed. Zero credits.", response: instagramPostsStateExamples.restricted },
   { name: "Confirmed unavailable profile", httpStatus: 404, description: "Unavailability does not prove deletion. Zero credits. These explicit confirmed-state responses are separate from v2's retained legacy HTTP-404 fallbacks: Posts not found, Account doesn't exist, and Profile is restricted.", response: instagramPostsStateExamples.unavailable },
 ];
@@ -121,13 +121,13 @@ No matching account from the handle lookup (not proof of deletion):
 ${json(instagramProfileStateExamples.missingPlaceholder)}
 These legacy handler branches are retained, but the active metadata-first pipeline no longer emits the heuristic restricted result merely because the timeline is empty; it returns useful matching metadata as a partial HTTP 200 instead. GET trim=true retains the same state-envelope rules. POST handle requests retain a historical difference: these HTTP-200 placeholders have success=false instead of true; they still cost one credit. The POST restricted-placeholder condition is data.user === null, while GET uses userId === null. The explicit 403/404 responses above apply to both methods. A flag-only legacy restricted scraper result is different again: POST can pass through success=true, handle, userId=null, message=Profile is restricted, and isRestricted=true without error/errorStatus. Legacy POST userId requests use a separate compatibility path and are not covered by the handle contract.
 
-**Endpoint scope.** /v1/instagram/user/posts and /v2/instagram/user/posts also return the uncharged 403 forbidden age-gate message, but do not include age_restricted, handle, or userId in that error body. Their explicit restricted-profile 404 says Profile is private, not Profile is restricted. Do not copy this profile endpoint's envelope to /v1/instagram/post or /v1/tiktok/profile; those contracts are separate. Ambiguous upstream failures are not evidence of a missing or restricted account.`;
+**Endpoint scope.** /v1/instagram/user/posts and /v2/instagram/user/posts also return the uncharged 403 forbidden age-gate response with age_restricted=true, without handle or userId in that error body. Their explicit restricted-profile 404 says Profile is private, not Profile is restricted. Do not copy this profile endpoint's envelope to /v1/instagram/post or /v1/tiktok/profile; those contracts are separate. Ambiguous upstream failures are not evidence of a missing or restricted account.`;
 
 export const instagramPostsStateDocs = `### Profile access errors
 
 These confirmed handle-resolution states on /v1/instagram/user/posts and /v2/instagram/user/posts return success=true even with HTTP 403/404. A confirmed state is a completed lookup, not a scraper failure. This approved boolean correction does not change status codes, messages, fields, or zero-credit billing. Actual retrieval failures remain success=false. Preserve each endpoint's response contract; see the [response-contract changelog](/#response-contract-changelog).
 
-A confirmed age gate returns HTTP 403 and zero credits. Unlike /v1/instagram/profile, these routes do not include age_restricted, handle, or userId in this error response:
+A confirmed age gate returns HTTP 403, age_restricted=true, and zero credits. Unlike /v1/instagram/profile, these routes do not include handle or userId in this error response:
 ${json(instagramPostsStateExamples.ageRestricted)}
 An explicit restricted-profile error returns HTTP 404 and zero credits, with the exact message Profile is private:
 ${json(instagramPostsStateExamples.restricted)}
