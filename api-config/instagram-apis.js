@@ -4106,18 +4106,32 @@ export const instagramBaseApis = {
       name: "Search Reels",
       method: "GET",
       description:
-        "Find Google-indexed reels by keyword, with date filters and pagination. Results are best-effort, not a complete Instagram search.",
+        "Find Google-indexed reels by keyword, with language, country preference, and date filters. Results are best-effort, not a complete Instagram search.",
       fullDescription:
-        "Use this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters and pagination. It returns reel media, engagement, owner, location, and audio details. Results are best-effort rather than a complete Instagram-native search. For Instagram-curated topic posts, use /v1/instagram/search/popular. For an exact hashtag across posts and reels, use /v1/instagram/search/hashtag. Pages 1 through 11 are supported; page 12 or greater returns a 400 response.",
+        "Find Google-indexed Instagram reels by keyword or phrase. Results are best-effort, not a complete Instagram search. For a custom date range, send both start_date and end_date in the same request. Reels must have an Instagram publication date within the range, inclusive in UTC. Google may miss reels it did not index with a matching date. Pages 1 through 11 are supported. Repeat the same query and filters when following next_page. A custom-range page with no matching reels returns an uncharged 404; if next_page is non-null, you can continue there. For Instagram-curated topic posts, use /v1/instagram/search/popular. For an exact hashtag across posts and reels, use /v1/instagram/search/hashtag.",
       path: "/v2/instagram/reels/search",
       params: [
         {
           name: "query",
           type: "string",
           required: true,
-          description: "Keyword to search for.",
-          fullDescription: "The keyword to search for",
+          description: "Keyword or Google-style query. Operators are best-effort.",
+          fullDescription: "Keyword or Google-style query. You can use AND, OR, double quotes for a phrase, and - to exclude a word. Google interprets these against indexed pages; they are not strict caption or audio filters.",
           placeholder: "dogs",
+        },
+        {
+          name: "lr",
+          type: "string",
+          required: false,
+          description: "Google's page-language filter, e.g. lang_es. Does not check the Reel's spoken language.",
+          placeholder: "lang_es",
+        },
+        {
+          name: "gl",
+          type: "string",
+          required: false,
+          description: "Two-letter country preference, e.g. MX. Defaults to US. Affects ranking, not creator location or country eligibility.",
+          placeholder: "MX",
         },
         {
           name: "date_posted",
@@ -4127,6 +4141,20 @@ export const instagramBaseApis = {
           fullDescription: "Google-indexed date window. Recent hour/day filters are not supported because Google does not index Instagram reels reliably enough in those windows.",
           options: ["last-week", "last-month", "last-year"],
           placeholder: "last-week",
+        },
+        {
+          name: "start_date",
+          type: "string",
+          required: false,
+          description: "First publication day (YYYY-MM-DD, inclusive UTC). Requires end_date. Do not combine with date_posted.",
+          placeholder: "2026-10-01",
+        },
+        {
+          name: "end_date",
+          type: "string",
+          required: false,
+          description: "Last publication day (YYYY-MM-DD, inclusive UTC). Requires start_date. Do not combine with date_posted.",
+          placeholder: "2026-10-30",
         },
         {
           name: "page",
