@@ -8676,7 +8676,7 @@ export const apis = [
             required: true,
             description: "The url of the ad",
             placeholder:
-              "https://adstransparency.google.com/advertiser/AR07541154843046445057/creative/CR17778900238552006657",
+              "https://adstransparency.google.com/advertiser/AR01614014350098432001/creative/CR07165143787860131841",
           },
         ],
         sampleResponse: {
