@@ -3859,6 +3859,52 @@ export const apis = [
         },
       },
       {
+        name: "Profile Videos",
+        method: "GET",
+        description:
+          "List public videos from a Facebook Page or profile's Videos tab. Send the profile URL for the first page, then send only the returned cursor. Stop when cursor is null.",
+        fullDescription:
+          "Lists videos Facebook shows in the Page or profile's Videos tab while signed out. This is separate from the Reels tab and keyword video search, though some of the same videos may appear. Send exactly one of url or cursor. Use url for the first page and the opaque cursor unchanged for each subsequent page. Stop when the response cursor is null. If a client sends the literal query value cursor=null by itself, the API returns an empty videos array and a null cursor without charging. Each video includes a string video_id and a canonical Facebook permalink in url. When available, caption is a string, and created_at (Unix seconds), duration_ms (milliseconds), view_count, and reaction_count are numbers. Unavailable values are null. The example shows one video from the last page. Each successfully retrieved page costs 1 credit; validation errors and upstream failures are not charged.",
+        path: "/v1/facebook/profile/videos",
+        paginationField: "cursor",
+        credits: {
+          type: "fixed",
+          cost: 1,
+        },
+        params: [
+          {
+            name: "url",
+            type: "string",
+            required: false,
+            description: "Facebook Page or profile URL. Required for the first request; omit on subsequent requests.",
+            placeholder: "https://www.facebook.com/collect.with.polly/",
+          },
+          {
+            name: "cursor",
+            type: "string",
+            required: false,
+            description: "Opaque cursor from the previous response. Send it unchanged without url. Stop when the response cursor is null.",
+          },
+        ],
+        sampleResponse: {
+          success: true,
+          credits_remaining: 100,
+          credits_charged: 1,
+          videos: [
+            {
+              video_id: "1708994837254333",
+              url: "https://www.facebook.com/collect.with.polly/videos/class-action-lawsuits-to-file-before-christmas-classactionlawsuit-settlementmone/1708994837254333/",
+              caption: "Class action lawsuits to file before Christmas 🎄 \n\n#ClassActionLawsuit #SettlementMoney #HolidayMoney #MoneyTips",
+              created_at: 1796089929,
+              duration_ms: 82100,
+              view_count: 171,
+              reaction_count: 1,
+            },
+          ],
+          cursor: null,
+        },
+      },
+      {
         name: "Search Videos",
         method: "GET",
         description:
