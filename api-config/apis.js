@@ -3736,9 +3736,9 @@ export const apis = [
         name: "Profile Reels",
         method: "GET",
         description:
-          "Get up to 10 page Reels. view_count is a possibly rounded badge count; use /v1/facebook/post per reel for engagement and available precise views. Paginate with next_page_id and cursor.",
+          "Get up to 10 reels from a public Facebook page. Paginate with next_page_id and cursor; stop when cursor is null. An empty last page reached by pagination costs 0 credits.",
         fullDescription:
-          "Fetches up to 10 reels per request from a public Facebook page. Each reel includes id, post_id, url, view_count, description, creation_time, video_url, thumbnail, play_time_in_ms, and music details. view_count comes from Facebook's public Reels badge (play_count_reduced), converted to a number; abbreviated values such as 27K become 27000, not an exact count. This list does not include like_count, reaction_counts, comment_count, share_count, or an is_pinned flag. Do not infer pinning from the order of returned reels. For available engagement metrics and a more precise view_count when Facebook exposes it, call /v1/facebook/post separately with each reel's returned url. There is no batch detail parameter on this endpoint. The detail view_count can still be null or lower than the public Reels badge. Pagination requires passing both next_page_id and cursor from the previous response. reels[].is_paid_partnership is a nullable boolean: true when Facebook supplies a paid-partnership label or an explicit paid branded-content relationship; null when unknown or no disclosure is supplied. It currently never returns false: a missing disclosure does not establish that a post has no sponsorship.",
+          "Fetches up to 10 reels per request from a public Facebook page. Each reel includes id, post_id, url, view_count, description, creation_time, video_url, thumbnail, play_time_in_ms, and music details. view_count comes from Facebook's public Reels badge (play_count_reduced), converted to a number; abbreviated values such as 27K become 27000, not an exact count. This list does not include like_count, reaction_counts, comment_count, share_count, or an is_pinned flag. Do not infer pinning from the order of returned reels. For available engagement metrics and a more precise view_count when Facebook exposes it, call /v1/facebook/post separately with each reel's returned url. There is no batch detail parameter on this endpoint. The detail view_count can still be null or lower than the public Reels badge. Pagination requires passing both next_page_id and cursor from the previous response. When there are no more pages, cursor is null. An empty last page reached using a previous cursor costs 0 credits. Populated pages still cost 1 credit. Treat next_page_id and cursor as opaque tokens. reels[].is_paid_partnership is a nullable boolean: true when Facebook supplies a paid-partnership label or an explicit paid branded-content relationship; null when unknown or no disclosure is supplied. It currently never returns false: a missing disclosure does not establish that a post has no sponsorship.",
         path: "/v1/facebook/profile/reels",
         paginationField: "cursor",
         params: [
@@ -3754,14 +3754,14 @@ export const apis = [
             type: "string",
             required: false,
             placeholder: "YXBwX2NvbGxlY3Rpb2......",
-            description: "To paginate through to the next page",
+            description: "Opaque token from the previous response to paginate through to the next page",
           },
           {
             name: "cursor",
             type: "string",
             required: false,
             placeholder: "AQHSFZtzkBauSDHgy8y......",
-            description: "To paginate through to the next page",
+            description: "Opaque cursor from the previous response to paginate through to the next page. Returned as null when there are no more pages.",
           },
         ],
         sampleResponse: {
