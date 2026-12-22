@@ -993,7 +993,7 @@ export const apis = [
         description:
           "Search YouTube videos, channels, playlists, Shorts and live streams. [Response format video](https://www.tella.tv/video/explaining-youtube-search-results-payload-353a).",
         fullDescription:
-          "Searches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams. Each video result includes title, URL, thumbnail, view count (views), publish date, duration, channel info, and badges. Supports filtering by upload date, sorting by relevance or popularity, and paginating with continuationToken. Set is_paid_promotions=true to search YouTube videos with the paid product placement / sponsorship disclosure.",
+          "Searches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams. Each video result includes title, URL, thumbnail, view count (views), publish date, duration, channel info, and badges. Shorts return the metadata exposed by YouTube's public search card, so channel information can be absent. Set includeExtras=true to request public detail metadata for each returned item, including channel information for Shorts when YouTube exposes it. Supports filtering by upload date, sorting by relevance or popularity, and paginating with continuationToken. Set is_paid_promotions=true to search YouTube videos with the paid product placement / sponsorship disclosure.",
         path: "/v1/youtube/search",
         paginationField: "continuationToken",
         sampleResponse: {
@@ -1358,8 +1358,9 @@ export const apis = [
             type: "string",
             required: false,
             description:
-              "Include like/comment counts and descriptions; slows the response. Use /v1/youtube/video for full details.",
-            fullDescription: "This will get you the like + comment count and the description. To get the full details of the video, use the /v1/youtube/video endpoint. *This will slow down the response slightly.*",
+              "Request public detail metadata for every result, including engagement counts and available Short channel information; can slow the response. Use /v1/youtube/video for one known video or Short.",
+            fullDescription:
+              "Set to true to request public detail metadata for every returned item, including description, like and comment counts, and channel information for Shorts when YouTube exposes it. This can slow the response and has a higher error rate. For one known video or Short, use /v1/youtube/video instead.",
             placeholder: "false",
           },
         ],
@@ -1416,7 +1417,7 @@ export const apis = [
         description:
           "Search YouTube and get matching videos, channels, and playlists",
         fullDescription:
-          "Searches YouTube for content matching a specific hashtag and returns matching videos with title, URL, thumbnail, view count (views), publish date, duration, and channel info. Supports pagination via continuationToken and filtering to return all content types or only shorts.",
+          "Searches YouTube for content matching a specific hashtag and returns matching videos with title, URL, thumbnail, view count (views), publish date, duration, and channel info. Shorts return the metadata exposed by YouTube's public search card, so channel information can be absent; use /v1/youtube/video for a known Short. Supports pagination via continuationToken and filtering to return all content types or only shorts.",
         path: "/v1/youtube/search/hashtag",
         paginationField: "continuationToken",
         sampleResponse: {
