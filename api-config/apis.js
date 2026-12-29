@@ -11,6 +11,7 @@ import { tiktokShopApis } from "./tiktok-shop-apis.js";
 import { instagramBaseApis } from "./instagram-apis.js";
 import { githubApis } from "./github-apis.js";
 import { flickrApis } from "./flickr-apis.js";
+import { gabApis } from "./gab-apis.js";
 import { kwaiApis } from "./kwai-apis.js";
 import { cosmosApis } from "./cosmos-apis.js";
 import { telegramApis } from "./telegram-apis.js";
@@ -34151,6 +34152,7 @@ export const apis = [
   },
   kwaiApis,
   flickrApis,
+  gabApis,
   {
     id: "kick",
     name: "Kick",
