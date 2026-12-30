@@ -2,7 +2,7 @@
 // token/ID suffix, or change query/body/header locations. Keep ties source-stable.
 export const PRIMARY_PARAMS = new Set([
   "handle", "url", "id", "user_id", "userId", "channelId", "query", "hashtag",
-  "room_id", "comment_id", "clipId", "product_id", "audio_id", "playlist_id",
+  "room_id", "photo_id", "comment_id", "clipId", "product_id", "audio_id", "playlist_id",
   "pageId", "feedback_id", "expansion_token", "group_id", "companyName",
   "advertiser_name", "adv_biz_ids", "ad_id", "domain", "advertiser_id",
   "company", "keyword", "companyId", "subreddit",

@@ -3480,7 +3480,7 @@ export const apis = [
         method: "GET",
         description: "Get public Facebook profile information",
         fullDescription:
-          "Retrieves public Facebook page details including category, address, email, phone, website, services, priceRange, rating, likeCount, talkingAboutCount, and followerCount. talkingAboutCount is nullable and only returned when Facebook exposes it publicly. Also returns adLibrary status with the page's ad activity and pageId. Optionally includes businessHours when get_business_hours is set to true. Contact fields come from the submitted public profile. To request removal of your own information from Scrape Creators results, email support@scrapecreators.com with the profile URL. If Facebook shows an 18+ content gate, the response is still 200 with account_status: \"age-restricted\" and isPrivate: true. If Facebook shows a private content gate, the response is still 200 with account_status: \"private\" and isPrivate: true. If the page is not found, the response is 404 with accountDoesNotExist: true and isPrivate: false. Set include_gated_profile=true to also return limited public fields (such as id, name, category, likeCount, profilePicSmall, and links) when a profile is gated or age-restricted. This option only affects gated/age-restricted profiles — public profiles still return the normal full response.",
+          "Retrieves public Facebook page details including category, address, email, phone, website, services, priceRange, rating, likeCount, talkingAboutCount, and followerCount. likeCount uses the public likes count when available and may fall back to followerCount. It is not Meta’s fan_count or a substitute for historical Page likes. talkingAboutCount is nullable and only returned when Facebook exposes it publicly. Also returns adLibrary status with the page's ad activity and pageId. Optionally includes businessHours when get_business_hours is set to true. Contact fields come from the submitted public profile. To request removal of your own information from Scrape Creators results, email support@scrapecreators.com with the profile URL. If Facebook shows an 18+ content gate, the response is still 200 with account_status: \"age-restricted\" and isPrivate: true. If Facebook shows a private content gate, the response is still 200 with account_status: \"private\" and isPrivate: true. If the page is not found, the response is 404 with accountDoesNotExist: true and isPrivate: false. Set include_gated_profile=true to also return limited public fields (such as id, name, category, likeCount, profilePicSmall, and links) when a profile is gated or age-restricted. This option only affects gated/age-restricted profiles — public profiles still return the normal full response.",
         path: "/v1/facebook/profile",
         sampleResponse: {
           success: true,
@@ -3987,9 +3987,9 @@ export const apis = [
         name: "Profile Photos",
         method: "GET",
         description:
-          "Get a public Facebook page's photos. Need 'next_page_id' and 'cursor' to paginate.",
+          "Get public photos from a Facebook Page. Pass photo_id to Post Details to get the original post.",
         fullDescription:
-          "Fetches photos from a public Facebook page with pagination support. Each photo includes photo_id, accessibility_caption, viewer_image with uri, height, and width, plus a thumbnail and direct url. Pagination requires passing both next_page_id and cursor from the previous response.",
+          "Fetches photos from a public Facebook page with pagination support. Each photo includes photo_id, accessibility_caption, viewer_image with uri, height, and width, plus a thumbnail and direct url. Pagination requires passing both next_page_id and cursor from the previous response. To get the original post for a photo, pass its photo_id to GET /v1/facebook/post. The photo URL identifies the photo itself, not necessarily its original post.",
         path: "/v1/facebook/profile/photos",
         paginationField: "cursor",
         params: [
@@ -4061,7 +4061,7 @@ export const apis = [
         description:
           "Get public Facebook profile posts visible without login, 3 per page, with available link previews and video details. Provide url or pageId; pageId is faster.",
         fullDescription:
-          "Returns publicly visible Facebook profile posts, limited to 3 posts per page due to API limitations. Each post includes id, text, url, reactionCount, commentCount, publishTime, videoDetails with sdUrl, hdUrl, and thumbnailUrl, plus topComments. Link shares can include link_attachment with url, title, description, source, and image_url; unavailable preview fields are null. Mixed photo/video posts retain their images and story url, with available video media in videoDetails and a video permalink. Accepts either a url or pageId parameter, where pageId is faster. posts[].is_paid_partnership is a nullable boolean: true when Facebook supplies a paid-partnership label or an explicit paid branded-content relationship; null when unknown or no disclosure is supplied. It currently never returns false: a missing disclosure does not establish that a post has no sponsorship. posts[].parent_publication_time is each post's verified parent/timeline publication time as an ISO 8601 UTC string, or null when unknown. It comes from that post's own root Story timestamp only when the post ID and publisher match, not from attached media or a shared original. Existing publishTime values are unchanged. Do not infer parent time using a fixed offset. Timestamp availability does not guarantee that every post can be retrieved.",
+          "Returns publicly visible Facebook profile posts, limited to 3 posts per page due to API limitations. Each post includes id, text, url, reactionCount, commentCount, publishTime, videoDetails with sdUrl, hdUrl, and thumbnailUrl, plus topComments. Link shares can include link_attachment with url, title, description, source, and image_url; unavailable preview fields are null. Mixed photo/video posts retain their images and story url, with available video media in videoDetails and a video permalink. commentCount is the count Facebook reports for the timeline. It is not guaranteed to count only top-level comments or match the Post Details count. Accepts either a url or pageId parameter, where pageId is faster. posts[].is_paid_partnership is a nullable boolean: true when Facebook supplies a paid-partnership label or an explicit paid branded-content relationship; null when unknown or no disclosure is supplied. It currently never returns false: a missing disclosure does not establish that a post has no sponsorship. posts[].parent_publication_time is each post's verified parent/timeline publication time as an ISO 8601 UTC string, or null when unknown. It comes from that post's own root Story timestamp only when the post ID and publisher match, not from attached media or a shared original. Existing publishTime values are unchanged. Do not infer parent time using a fixed offset. Timestamp availability does not guarantee that every post can be retrieved.",
         path: "/v1/facebook/profile/posts",
         responseFields: [
           {
@@ -4814,9 +4814,9 @@ export const apis = [
       {
         name: "Post",
         method: "GET",
-        description: "Get a public Facebook post or Reel, with shared_post_id and shared_post_url when exposed. Reel views may be null or below the badge; for badge counts, use /v1/facebook/profile/reels and match post_id. Exact views are not guaranteed.",
+        description: "Get a public Facebook post or Reel by URL, or look up the original post by photo ID. Reel views may be null or below the badge; for badge counts, use /v1/facebook/profile/reels and match post_id. Exact views are not guaranteed.",
         fullDescription:
-          "Retrieves a single public Facebook post or reel by URL. Use one request per reel, passing its returned /reel/ URL from /v1/facebook/profile/reels, to retrieve available like_count, reaction_counts, comment_count, share_count, and a more precise view_count when Facebook exposes it. This endpoint accepts a single URL, not a batch; exact views are not guaranteed. Returns post_id, like_count, comment_count, share_count, view_count, description, creation_time, and author details, including the author handle when Facebook exposes a vanity profile URL. For some reels, Facebook does not expose the same view count on the individual post page that it shows on the profile Reels grid. This value can be null or lower than the public Reels badge. If you need the public Reel badge count, call /v1/facebook/profile/reels with the author URL and match the reel by post_id. For video posts, includes video sd_url, hd_url, thumbnail, and length_in_second. Optionally fetches comments and transcript via get_comments and get_transcript parameters. is_paid_partnership is a nullable boolean: true when Facebook supplies a paid-partnership label or an explicit paid branded-content relationship; null when unknown or no disclosure is supplied. It currently never returns false: a missing disclosure does not establish that a post has no sponsorship. shared_post_id and shared_post_url identify the immediate post being shared when Facebook exposes it; both are nullable strings and are null when the reference is unavailable. Null does not prove the post is not a share. Existing id, post_id, and url values remain unchanged. The original is not automatically fetched, and these fields add no additional upstream requests. Call /v1/facebook/post with shared_post_url separately to retrieve the original's available media." + " " + DETAIL_TRANSCRIPTION_NOTICE,
+          "Retrieves one public Facebook post or Reel. Provide a post URL or pass photo_id from Facebook Profile Photos to get the original post that contains that photo. Multiple photos from an album can resolve to the same original post. If both inputs are supplied, url takes precedence. Use one request per reel, passing its returned /reel/ URL from /v1/facebook/profile/reels, to retrieve available like_count, reaction_counts, comment_count, share_count, and a more precise view_count when Facebook exposes it. This endpoint accepts one input, not a batch; exact views are not guaranteed. Returns post_id, like_count, comment_count, share_count, view_count, description, creation_time, and author details, including the author handle when Facebook exposes a vanity profile URL. For some reels, Facebook does not expose the same view count on the individual post page that it shows on the profile Reels grid. This value can be null or lower than the public Reels badge. If you need the public Reel badge count, call /v1/facebook/profile/reels with the author URL and match the reel by post_id. comment_count is the count Facebook reports for the detail view. It is not guaranteed to count only top-level comments or match Profile Posts. For video posts, includes video sd_url, hd_url, thumbnail, and length_in_second. Optionally fetches comments and transcript via get_comments and get_transcript parameters. is_paid_partnership is a nullable boolean: true when Facebook supplies a paid-partnership label or an explicit paid branded-content relationship; null when unknown or no disclosure is supplied. It currently never returns false: a missing disclosure does not establish that a post has no sponsorship. shared_post_id and shared_post_url identify the immediate post being shared when Facebook exposes it; both are nullable strings and are null when the reference is unavailable. Null does not prove the post is not a share. Existing id, post_id, and url values remain unchanged. The original is not automatically fetched, and these fields add no additional upstream requests. Call /v1/facebook/post with shared_post_url separately to retrieve the original's available media." + " " + DETAIL_TRANSCRIPTION_NOTICE,
         path: "/v1/facebook/post",
         responseFields: [
           {
@@ -4831,6 +4831,19 @@ export const apis = [
           },
         ],
         params: [
+          {
+            name: "url",
+            type: "string",
+            required: false,
+            description: "Facebook post URL. Provide url or photo_id.",
+            placeholder: "https://www.facebook.com/reel/1535656380759655",
+          },
+          {
+            name: "photo_id",
+            type: "string",
+            required: false,
+            description: "The photo_id from Facebook Profile Photos. Returns the original post containing that photo.",
+          },
           ALLOW_LONG_TRANSCRIPTION_PARAM,
           {
             name: "get_transcript",
@@ -4839,13 +4852,6 @@ export const apis = [
             description: "Set true to include a transcript. Default AI up to 2 minutes is included in the base price. allow_long_transcription=true adds 10 credits per AI minute, rounded up, even for short videos.",
             fullDescription: DETAIL_TRANSCRIPTION_NOTICE,
             placeholder: false,
-          },
-          {
-            name: "url",
-            type: "string",
-            required: true,
-            description: "The URL of the post to get",
-            placeholder: "https://www.facebook.com/reel/1535656380759655",
           },
         ],
         sampleResponse: {
